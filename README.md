@@ -9,6 +9,17 @@
 [![Checkpoint](https://img.shields.io/badge/Models-Reproduce-orange.svg)](https://drive.google.com/file/d/152U8ZilljXfGSqwN3m77JQpKLXR7mZR0/view)
 [![BibTeX](https://img.shields.io/badge/BibTeX-Cite-blueviolet.svg)](#citation)
 
+## 关于本仓库
+
+本仓库是个人复现，代码基于上游官方实现（[HealthX-Lab/TextSAM-EUS](https://github.com/HealthX-Lab/TextSAM-EUS)，MIT License）。
+
+- **复现内容**：BiomedCLIP 文本提示 + LoRA 微调 SAM 的胰腺肿瘤分割流程，跑通数据处理、训练、推理与评测脚本。
+- **显存适配**：单卡显存受限，裁剪输入分辨率与网络层数、调小 batch，保留论文主流程以便在消费级显卡上运行。
+- **结果对照**：论文在 EUS 数据集上报告 Dice 82.69%；本地因算力限制未完整训练，已记录与论文设置的差异。
+- **实验记录**：复现过程与差距分析见配套的《深度学习大作业》报告。
+
+---
+
 ## Overview
 
 > **<p align="justify"> Abstract:** *Pancreatic cancer carries a poor prognosis and relies on endoscopic ultrasound (EUS) for targeted biopsy and radiotherapy. However, the speckle noise, low contrast, and unintuitive appearance of EUS make segmentation of pancreatic tumors with fully supervised deep learning (DL) models both error-prone and dependent on large, expert-curated annotation datasets. To address these challenges, we present **TextSAM-EUS**, a novel, lightweight, text-driven adaptation of the Segment Anything Model (SAM) that requires no manual geometric prompts at inference. Our approach leverages text prompt learning (context optimization) through the BiomedCLIP text encoder in conjunction with a LoRA-based adaptation of SAM’s architecture to enable automatic pancreatic tumor segmentation in EUS, tuning only 0.86% of the total parameters. On the public Endoscopic Ultrasound Database of the Pancreas, **TextSAM-EUS** with automatic prompts attains 82.69% Dice and 85.28% normalized surface distance (NSD), and with manual geometric prompts reaches 83.10% Dice and 85.70% NSD, outperforming both existing state-of-the-art (SOTA) supervised DL models and foundation models (e.g., SAM and its variants). As the first attempt to incorporate prompt learning in SAM-based medical image segmentation, **TextSAM-EUS** offers a practical option for efficient and robust automatic EUS segmentation. Our code will be publicly available upon acceptance.* </p>
